@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shirpur Ramzan Timetable</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom,#0f2027,#203a43,#2c5364);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* Moon */
+.moon{
+    position:absolute;
+    top:40px;
+    right:40px;
+    width:80px;
+    height:80px;
+    background:radial-gradient(circle at 30px 30px,#fff,#ccc);
+    border-radius:50%;
+    box-shadow:0 0 20px white;
+}
+
+/* Stars */
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+h1{
+    padding-top:120px;
+    font-size:26px;
+    color:#ffd700;
+    text-shadow:0 0 15px #ffcc00;
+}
+
+.table-box{
+    margin:20px;
+    padding:20px;
+    background:white;
+    color:black;
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(0,0,0,0.7);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:10px;
+    border-bottom:1px solid #ccc;
+}
+
+th{
+    background:#ff9800;
+}
+
+button{
+    padding:12px 25px;
+    margin:20px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    background:linear-gradient(90deg,#ff512f,#dd2476);
+    color:white;
+}
+
+.footer{
+    margin-top:20px;
+    padding:15px;
+    background:#111;
+}
+
+/* Makkah Madina Image */
+.islamic-img{
+    width:100%;
+    max-height:200px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<!-- Random stars -->
+<script>
+for(let i=0;i<40;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*500+"px";
+    star.style.left=Math.random()*window.innerWidth+"px";
+    document.body.appendChild(star);
+}
+</script>
+
+<h1>🌙 Shirpur Shaher Ramzan Sehar W Iftar Timetable 🌙</h1>
+
+<div class="table-box" id="timetable">
+
+<img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f"
+class="islamic-img">
+
+<table>
+<tr>
+<th>Ramzan</th>
+<th>Sehri</th>
+<th>Iftar</th>
+</tr>
+
+<script>
+let sehriHour=5;
+let sehriMin=34;
+let iftarHour=6;
+let iftarMin=37;
+
+for(let i=1;i<=30;i++){
+document.write("<tr>");
+document.write("<td>"+i+" Ramzan</td>");
+document.write("<td>"+sehriHour+":"+ (sehriMin<10?"0":"")+sehriMin+" AM</td>");
+document.write("<td>"+iftarHour+":"+ (iftarMin<10?"0":"")+iftarMin+" PM</td>");
+document.write("</tr>");
+
+sehriMin--;
+iftarMin++;
+
+if(sehriMin<0){sehriMin=59;}
+if(iftarMin>59){iftarMin=0;}
+}
+</script>
+
+</table>
+</div>
+
+<button onclick="downloadImage()">Download Timetable in Image</button>
+
+<div class="footer">
+Created by A.M Graphics
+</div>
+
+<script>
+function downloadImage(){
+    html2canvas(document.querySelector("#timetable"),{
+        backgroundColor:'#ffffff',
+        scale:2
+    }).then(canvas=>{
+        let link=document.createElement("a");
+        link.download="Shirpur_Ramzan_Timetable.png";
+        link.href=canvas.toDataURL("image/png");
+        link.click();
+    });
+}
+</script>
+
+</body>
+</html>
